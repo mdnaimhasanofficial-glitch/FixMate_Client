@@ -53,6 +53,10 @@ export default function PricingPage() {
 
   // Logged-in user-এর plan পড়ি — Pro হলে বোতামের বদলে "You are on Pro" দেখাবে
   const userEmail = session?.user?.email;
+  // Pro plan শুধু customer রোলের জন্য — technician/admin হলে upgrade দেখাবো না
+  const userRole =
+    (session?.user as { role?: string } | undefined)?.role || "customer";
+  const canUpgrade = userRole === "customer";
   useEffect(() => {
     if (!userEmail) return;
     async function loadPlan() {
@@ -189,6 +193,11 @@ export default function PricingPage() {
                   Go to Dashboard
                 </Button>
               </>
+            ) : !canUpgrade ? (
+              // Technician/admin: Pro নেই, তাই শুধু নোট দেখাও
+              <p className="mt-8 rounded-lg bg-muted px-4 py-3 text-center text-sm text-muted-foreground">
+                Pro plan is only available for customers
+              </p>
             ) : (
               <>
                 <Button

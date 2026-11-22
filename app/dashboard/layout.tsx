@@ -1,7 +1,8 @@
 import Sidebar from "@/components/dashboard/Sidebar";
 import Topbar from "@/components/dashboard/Topbar";
+import HelpWidget from "@/components/shared/HelpWidget";
 
-// Dashboard pages get the sidebar and topbar, no public footer
+// Dashboard pages get the sidebar, topbar and the floating AI help button
 export default function DashboardLayout({
   children,
 }: {
@@ -16,6 +17,8 @@ export default function DashboardLayout({
           {children}
         </main>
       </div>
+      {/* Bottom right: step-by-step help guide */}
+      <HelpWidget />
     </div>
   );
 }

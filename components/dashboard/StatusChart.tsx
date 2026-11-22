@@ -17,7 +17,7 @@ export default function StatusChart({
   data: { status: string; count: number }[];
 }) {
   return (
-    <div className="h-80 w-full rounded-xl bg-card p-5 shadow-sm ring-1 ring-border">
+    <div className="h-80 w-full rounded-xl bg-card p-5 shadow-sm ring-1 ring-border animate-in fade-in-0 slide-in-from-bottom-4 duration-700">
       <h3 className="font-semibold text-foreground">Bookings by Status</h3>
       <p className="text-sm text-muted-foreground">Live numbers from the API</p>
       <div className="mt-4 h-[calc(100%-3.5rem)]">
@@ -45,11 +45,16 @@ export default function StatusChart({
               axisLine={false}
             />
             <Tooltip cursor={{ fill: "rgba(15, 23, 42, 0.05)" }} />
+            {/* Bars grow up from the bottom when the chart opens */}
             <Bar
               dataKey="count"
               fill="#F97316"
               radius={[6, 6, 0, 0]}
               maxBarSize={48}
+              isAnimationActive={true}
+              animationDuration={900}
+              animationEasing="ease-out"
+              animationBegin={150}
             />
           </BarChart>
         </ResponsiveContainer>
