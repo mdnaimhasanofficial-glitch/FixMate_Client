@@ -1,9 +1,12 @@
 import { betterAuth } from "better-auth";
+import clientPromise from "@/lib/mongodb";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
-import { MongoClient } from "mongodb";
-const client = new MongoClient(process.env.MONGODB_URI as string);
+// import { MongoClient } from "mongodb";
+
+const client = await clientPromise;
 const db = client.db(process.env.DB_NAME);
+
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
   secret: process.env.BETTER_AUTH_SECRET,
